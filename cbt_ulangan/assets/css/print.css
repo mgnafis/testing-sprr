@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Print Stylesheet - CBT Ulangan
+   ========================================================================== */
+
+@media print {
+    /* Hide non-printable elements */
+    .sidebar,
+    .top-navbar,
+    .btn,
+    .no-print,
+    button,
+    nav,
+    header,
+    footer:not(.print-footer) {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 12pt;
+        line-height: 1.5;
+        color: black;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .page-content {
+        padding: 0 !important;
+    }
+    
+    /* Letterhead */
+    .letterhead {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 3px solid black;
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .letterhead-logo {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin-right: 1rem;
+    }
+    
+    .letterhead-text {
+        text-align: center;
+    }
+    
+    .school-name {
+        font-size: 18pt;
+        font-weight: bold;
+        margin: 0;
+    }
+    
+    .school-address {
+        font-size: 10pt;
+        margin: 0.25rem 0;
+    }
+    
+    /* Document Title */
+    .document-title {
+        text-align: center;
+        font-size: 16pt;
+        font-weight: bold;
+        margin: 1.5rem 0;
+        text-transform: uppercase;
+    }
+    
+    .document-subtitle {
+        text-align: center;
+        font-size: 12pt;
+        margin-bottom: 1rem;
+    }
+    
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+    }
+    
+    th, td {
+        border: 1px solid black;
+        padding: 0.5rem;
+        text-align: left;
+        font-size: 11pt;
+    }
+    
+    th {
+        background-color: #f0f0f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: bold;
+        text-align: center;
+    }
+    
+    /* Page breaks */
+    .page-break {
+        page-break-after: always;
+    }
+    
+    tr.page-break {
+        page-break-after: always;
+    }
+    
+    /* Signature area */
+    .signature-section {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        page-break-inside: avoid;
+    }
+    
+    .signature-box {
+        width: 45%;
+        text-align: center;
+    }
+    
+    .signature-line {
+        margin-top: 4rem;
+        border-top: 1px solid black;
+        padding-top: 0.25rem;
+    }
+    
+    /* Footer */
+    .print-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 9pt;
+        color: #666;
+        border-top: 1px solid #ccc;
+        padding-top: 0.5rem;
+    }
+    
+    /* Specific adjustments */
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .alert {
+        border: 1px solid black;
+        background: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Screen-only styles */
+@media screen {
+    .print-footer {
+        display: none;
+    }
+}
+
+/* A4 Page setup */
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
+@page :first {
+    margin-top: 2.5cm;
+}
